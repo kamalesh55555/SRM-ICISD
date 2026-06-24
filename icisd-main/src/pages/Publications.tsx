@@ -1,0 +1,125 @@
+// icisd-main/src/pages/CallForPapers.tsx
+
+import { Navbar } from "@/components/common/Navbar";
+import { PageHero } from "@/components/common/PageHero";
+import { Footer } from "@/components/common/Footer";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
+
+const Publications = () => {
+  const navigate = useNavigate();
+
+  return (
+    <main className="overflow-x-hidden">
+      <Navbar />
+
+      <PageHero
+        title="Publication"
+        subtitle="Advancing research visibility through quality publications at ICISD’26"
+      />
+
+      <section className="pb-20 relative">
+        <div className="container mx-auto px-4 mt-20">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl shadow-slate-200/50 overflow-hidden border border-slate-100 grid md:grid-cols-5"
+          >
+            {/* Image Section (2/5 width) */}
+            <div className="md:col-span-2 relative bg-white p-12 flex items-center justify-center min-h-[300px] md:min-h-full border-b md:border-b-0 md:border-r border-slate-100">
+              {/* Decorative background elements */}
+              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.05),transparent_50%)]" />
+              <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
+
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0, rotate: -5 }}
+                whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
+                transition={{ delay: 0.2, duration: 0.7, type: "spring" }}
+                className="relative z-10 w-full flex flex-col items-center gap-6"
+              >
+                <img
+                  src="/brill.png"
+                  alt="De Gruyter Brill Logo"
+                  className="max-w-[85%] max-h-[180px] object-contain drop-shadow-2xl"
+                />
+                <div className="h-1 w-12 bg-blue-500/20 rounded-full" />
+              </motion.div>
+            </div>
+
+            {/* Content Section (3/5 width) */}
+            <div className="md:col-span-3 p-8 md:p-10 flex flex-col justify-center">
+              {/* Eyebrow Label */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center gap-2 text-blue-600 font-semibold text-sm uppercase tracking-wider mb-3"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Publication Partner</span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 }}
+                className="text-3xl md:text-4xl font-bold text-slate-900 mb-4"
+              >
+                WILEY
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 }}
+                className="text-slate-600 text-lg leading-relaxed mb-6"
+              >
+                All registered and accepted papers will be considered for
+                publication in the upcoming Conference Book Proceedings.
+              </motion.p>
+
+              {/* Scopus Badge Area */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="flex flex-wrap items-center gap-4 mb-8"
+              >
+                <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-100 rounded-lg">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <span className="font-semibold text-emerald-800 text-sm">
+                    Scopus Indexed
+                  </span>
+                </div>
+                <span className="text-slate-400 text-sm">
+                  High-impact publication opportunity
+                </span>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <button
+                  onClick={() => navigate("/call-for-papers")}
+                  className="group relative inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-600/20 hover:bg-blue-700 hover:shadow-blue-600/30 hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <span>Submit Paper</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+};
+
+export default Publications;
