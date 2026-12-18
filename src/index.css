@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 266 45% 98%;
+    --foreground: 264 48% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 264 48% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 264 48% 12%;
+
+    --primary: 267 62% 50%;
+    --primary-foreground: 266 45% 98%;
+    --primary-light: 267 62% 62%;
+    --primary-dark: 267 62% 38%;
+
+    --secondary: 266 36% 93%;
+    --secondary-foreground: 264 48% 15%;
+
+    --muted: 266 25% 91%;
+    --muted-foreground: 264 20% 42%;
+
+    --accent: 28 52% 68%;
+    --accent-foreground: 264 50% 10%;
+    --accent-light: 28 55% 78%;
+    --accent-dark: 28 48% 55%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 266 28% 87%;
+    --input: 266 28% 87%;
+    --ring: 267 62% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --gold: 28 52% 68%;
+    --gold-light: 28 55% 78%;
+    --gold-dark: 28 48% 55%;
+    --royal-blue: 267 62% 50%;
+    --royal-blue-light: 267 62% 62%;
+    --royal-blue-dark: 267 62% 38%;
+    --navy: 266 48% 9%;
+
+    /* Shadows tinted to Midnight Plum */
+    --shadow-sm: 0 1px 3px 0 hsl(266 48% 12% / 0.07);
+    --shadow-md: 0 8px 24px -4px hsl(266 48% 12% / 0.09);
+    --shadow-lg: 0 16px 40px -8px hsl(266 48% 12% / 0.14);
+    --shadow-gold: 0 10px 30px -6px hsl(28 52% 55% / 0.25);
+
+    --sidebar-background: 266 45% 96%;
+    --sidebar-foreground: 264 48% 12%;
+    --sidebar-primary: 267 62% 50%;
+    --sidebar-primary-foreground: 266 45% 98%;
+    --sidebar-accent: 266 36% 91%;
+    --sidebar-accent-foreground: 264 48% 12%;
+    --sidebar-border: 266 28% 87%;
+    --sidebar-ring: 267 62% 50%;
+  }
+
+  .dark {
+    --background: 266 48% 8%;
+    --foreground: 266 30% 94%;
+
+    --card: 266 44% 12%;
+    --card-foreground: 266 30% 94%;
+
+    --popover: 266 44% 12%;
+    --popover-foreground: 266 30% 94%;
+
+    --primary: 267 70% 62%;
+    --primary-foreground: 266 48% 8%;
+
+    --secondary: 266 35% 18%;
+    --secondary-foreground: 266 30% 94%;
+
+    --muted: 266 30% 17%;
+    --muted-foreground: 266 20% 70%;
+
+    --accent: 28 52% 68%;
+    --accent-foreground: 266 48% 8%;
+
+    --destructive: 0 62% 35%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 266 30% 20%;
+    --input: 266 30% 20%;
+    --ring: 267 70% 62%;
+
+    --sidebar-background: 266 46% 10%;
+    --sidebar-foreground: 266 30% 94%;
+    --sidebar-primary: 267 70% 62%;
+    --sidebar-primary-foreground: 266 48% 8%;
+    --sidebar-accent: 266 35% 18%;
+    --sidebar-accent-foreground: 266 30% 94%;
+    --sidebar-border: 266 30% 20%;
+    --sidebar-ring: 267 70% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(267 35% 68%) hsl(266 35% 95%);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    animation: page-fade-in 0.5s ease-out;
+  }
+
+  /* Page load fade-in */
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(266 35% 95%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(267 35% 68%);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(267 50% 52%);
+  }
+
+  ::selection {
+    @apply bg-plum-600/25 text-plum-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold tracking-tight;
+    text-wrap: balance;
+  }
+
+  /* Accessible focus-visible ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-plum-500/60 ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+    @apply hover:bg-primary-dark;
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+    background-color: hsl(var(--accent));
+    color: hsl(var(--navy));
+    @apply hover:opacity-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-white/40 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+    @apply hover:bg-white/10 hover:border-white/60;
+  }
+
+  .card-conference {
+    @apply bg-card rounded-2xl p-6 border border-border transition-all duration-200;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-conference:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .container-conference {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Glass morphism utility */
+  .glass {
+    @apply bg-white/75 backdrop-blur-xl border border-plum-200/50 shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-plum-950/70 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+
+  /* Gradient text utility */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-plum-600 via-plum-500 to-champagne-500;
+  }
+
+  /* Subtle film grain overlay for dark luxury surfaces */
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  /* Section divider for seamless transitions */
+  .section-divider {
+    @apply relative;
+  }
+
+  .section-divider::after {
+    content: "";
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 rounded-full bg-gradient-to-r from-plum-500 to-champagne-400 opacity-40;
+  }
+}
